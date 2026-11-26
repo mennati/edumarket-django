@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}سبد خرید{% endblock %}
+{% block content %}
+<h1>سبد خرید</h1>
+{% for item in cart %}
+<div class="cart-row">
+  <div><strong>{{ item.product.name }}</strong><p>{{ item.unit_price }} تومان × {{ item.quantity }}</p></div>
+  <form method="post" action="{% url 'store:cart_update' item.product.id %}">
+    {% csrf_token %}<input type="number" name="quantity" min="1" max="{{ item.product.stock }}" value="{{ item.quantity }}">
+    <button type="submit">به‌روزرسانی</button>
+  </form>
+  <form method="post" action="{% url 'store:cart_remove' item.product.id %}">
+    {% csrf_token %}<button class="danger" type="submit">حذف</button>
+  </form>
+  <strong>{{ item.total_price }} تومان</strong>
+</div>
+{% empty %}<p>سبد خرید شما خالی است.</p>{% endfor %}
+{% if cart|length %}
+<div class="total">مبلغ کل: {{ cart.total_price }} تومان</div>
+<a class="button" href="{% url 'store:checkout' %}">ادامه و ثبت سفارش</a>
+{% endif %}
+{% endblock %}

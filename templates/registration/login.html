@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}ورود به حساب کاربری | بازار آموزش{% endblock %}
+{% block content %}
+<div class="auth-wrap"><div class="page-heading"><span class="eyebrow dark">خوش آمدید</span><h1>ورود به حساب کاربری</h1><p>برای مشاهده سفارش‌ها و ثبت خرید وارد حساب خود شوید.</p></div>
+<form method="post" class="form-card">{% csrf_token %}
+  {{ form.as_p }}
+  <input type="hidden" name="next" value="{{ next }}">
+  <button type="submit">ورود به حساب</button>
+</form>
+<p class="auth-note">هنوز حساب کاربری ندارید؟ <a href="{% url 'store:signup' %}">همین حالا ثبت‌نام کنید</a>.</p></div>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}ثبت سفارش | بازار آموزش{% endblock %}
+{% block content %}
+<div class="page-heading"><span class="eyebrow dark">یک گام تا نهایی‌شدن</span><h1>اطلاعات تحویل سفارش</h1><p>مشخصات تحویل‌گیرنده و نشانی را با دقت وارد کنید.</p></div>
+<div class="checkout-layout">
+  <form method="post" class="form-card">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">ثبت نهایی سفارش</button>
+  </form>
+  <aside class="summary-card"><span>مبلغ سفارش</span><strong>{{ cart.total_price }} تومان</strong><small>هزینه نهایی بر اساس اقلام موجود در سبد محاسبه شده است.</small></aside>
+</div>
+{% endblock %}

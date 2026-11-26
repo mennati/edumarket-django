@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}سفارش‌های من | بازار آموزش{% endblock %}
+{% block content %}
+<div class="page-heading"><span class="eyebrow dark">سوابق خرید</span><h1>سفارش‌های من</h1><p>فهرست سفارش‌هایی که با حساب کاربری شما ثبت شده‌اند.</p></div>
+{% for order in orders %}
+<article class="order-card">
+  <div class="order-header"><h2>سفارش شماره {{ order.id }}</h2><span class="status-pill">{{ order.get_status_display }}</span></div>
+  <p>تاریخ ثبت: {{ order.created_at|date:"Y/m/d - H:i" }}</p>
+  <ul>{% for item in order.items.all %}
+    <li>{{ item.product.name }} <span>{{ item.quantity }} عدد</span><strong>{{ item.line_total }} تومان</strong></li>
+  {% endfor %}</ul>
+  <div class="order-total">مبلغ کل: <strong>{{ order.total_price }} تومان</strong></div>
+</article>
+{% empty %}<div class="empty-state"><strong>هنوز سفارشی ثبت نکرده‌اید.</strong><p>پس از انتخاب محصولات و ثبت سفارش، سوابق خرید شما در این بخش نمایش داده می‌شود.</p><a class="button" href="{% url 'store:home' %}">مشاهده محصولات</a></div>{% endfor %}
+{% endblock %}

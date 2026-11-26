@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}صفحه اصلی | بازار آموزش{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <span class="eyebrow">دانش، آغاز مسیر پیشرفت</span>
+    <h1>یادگیری را از اینجا شروع کنید</h1>
+    <p>کتاب‌ها و محصولات آموزشی کاربردی برای ساختن مسیر رشد و مهارت‌آموزی شما</p>
+    <a class="hero-link" href="#products">دیدن محصولات <span aria-hidden="true">←</span></a>
+  </div>
+  <div class="hero-art" aria-hidden="true"><span class="book book-one">کتاب</span><span class="book book-two">یادگیری</span><span class="book book-three">مهارت</span></div>
+</section>
+<section class="section-heading" id="products"><div><span class="eyebrow dark">انتخابی برای یادگیری بهتر</span><h2>محصولات آموزشی</h2></div><span class="section-note">محصول موردنظر خود را پیدا کنید</span></section>
+<form method="get" class="filters">
+  <input type="search" name="q" value="{{ query }}" placeholder="نام یا توضیحات محصول را جست‌وجو کنید..." aria-label="جست‌وجوی محصول">
+  <select name="category" aria-label="انتخاب دسته‌بندی">
+    <option value="">همه دسته‌بندی‌ها</option>
+    {% for category in categories %}
+      <option value="{{ category.id }}" {% if selected_category == category.id|stringformat:"s" %}selected{% endif %}>{{ category.name }}</option>
+    {% endfor %}
+  </select>
+  <button type="submit">جست‌وجو</button>
+</form>
+<div class="grid">
+{% for product in products %}
+  <article class="product-card">
+    <span class="tag">{{ product.category.name }}</span>
+    <h3><a href="{{ product.get_absolute_url }}">{{ product.name }}</a></h3>
+    <p>{{ product.description|truncatewords:20 }}</p>
+    <div class="product-meta"><strong>{{ product.price }} تومان</strong><small>موجودی: {{ product.stock }} عدد</small></div>
+    <a class="button" href="{{ product.get_absolute_url }}">مشاهده جزئیات</a>
+  </article>
+{% empty %}
+  <div class="empty-state"><strong>محصولی پیدا نشد</strong><p>عبارت جست‌وجو یا دسته‌بندی انتخابی را تغییر دهید.</p></div>
+{% endfor %}
+</div>
+{% endblock %}

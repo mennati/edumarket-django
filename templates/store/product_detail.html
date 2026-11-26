@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }} | بازار آموزش{% endblock %}
+{% block content %}
+<div class="detail-card">
+  <span class="tag">{{ product.category.name }}</span>
+  <p class="eyebrow dark">جزئیات محصول</p>
+  <h1>{{ product.name }}</h1>
+  <div class="description">{{ product.description|linebreaks }}</div>
+  <div class="detail-price">{{ product.price }} <small>تومان</small></div>
+  <p class="stock-line">موجودی انبار: <strong>{{ product.stock }} عدد</strong></p>
+  {% if product.stock > 0 %}
+  <form method="post" action="{% url 'store:cart_add' product.id %}" class="buy-form">
+    {% csrf_token %}
+    <label>تعداد موردنظر <input type="number" name="quantity" min="1" max="{{ product.stock }}" value="1"></label>
+    <button type="submit">افزودن به سبد خرید</button>
+  </form>
+  {% else %}<p class="message warning">این محصول در حال حاضر ناموجود است.</p>{% endif %}
+  <a class="back-link" href="{% url 'store:home' %}">بازگشت به فروشگاه</a>
+</div>
+{% endblock %}

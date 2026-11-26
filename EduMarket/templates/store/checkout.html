@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}ثبت سفارش{% endblock %}
+{% block content %}
+<h1>اطلاعات تحویل سفارش</h1>
+<p>مبلغ قابل پرداخت: <strong>{{ cart.total_price }} تومان</strong></p>
+<form method="post" class="form-card">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">ثبت نهایی سفارش</button>
+</form>
+{% endblock %}

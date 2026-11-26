@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}ایجاد حساب کاربری | بازار آموزش{% endblock %}
+{% block content %}
+<div class="auth-wrap"><div class="page-heading"><span class="eyebrow dark">به جمع ما بپیوندید</span><h1>ایجاد حساب کاربری</h1><p>با ساخت حساب می‌توانید سفارش ثبت کنید و سوابق خرید خود را ببینید.</p></div>
+<form method="post" class="form-card">{% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">ساخت حساب کاربری</button>
+</form></div>
+{% endblock %}
