@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}جزئیات سفارش | بازار آموزش{% endblock %}
+{% block content %}
+<div class="page-intro"><span class="eyebrow eyebrow-dark">پیگیری خرید</span><h1>جزئیات سفارش</h1><p>شناسه سفارش: {{ order.number }}</p></div>
+<section class="order-detail-panel"><div class="order-card-head"><strong>وضعیت سفارش</strong><span class="status status-{{ order.status }}">{{ order.get_status_display }}</span></div><div class="delivery-info"><h2>اطلاعات تحویل</h2><p>{{ order.full_name }} · {{ order.phone }}</p><p>{{ order.address }}</p></div><h2>اقلام سفارش</h2>{% for item in order.items.all %}<div class="order-line"><span>{{ item.product_name }} × {{ item.quantity }}</span><strong>{{ item.line_total|floatformat:0 }} تومان</strong></div>{% endfor %}<div class="summary-total"><span>مبلغ کل</span><strong>{{ order.total_price|floatformat:0 }} تومان</strong></div><a class="back-link" href="{% url 'store:order_list' %}">بازگشت به سفارش‌ها</a></section>
+{% endblock %}

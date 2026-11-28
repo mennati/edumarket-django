@@ -1,13 +1,6 @@
 {% extends "base.html" %}
-{% block title %}ثبت سفارش | بازار آموزش{% endblock %}
+{% block title %}تکمیل سفارش | بازار آموزش{% endblock %}
 {% block content %}
-<div class="page-heading"><span class="eyebrow dark">یک گام تا نهایی‌شدن</span><h1>اطلاعات تحویل سفارش</h1><p>مشخصات تحویل‌گیرنده و نشانی را با دقت وارد کنید.</p></div>
-<div class="checkout-layout">
-  <form method="post" class="form-card">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit">ثبت نهایی سفارش</button>
-  </form>
-  <aside class="summary-card"><span>مبلغ سفارش</span><strong>{{ cart.total_price }} تومان</strong><small>هزینه نهایی بر اساس اقلام موجود در سبد محاسبه شده است.</small></aside>
-</div>
+<div class="page-intro"><span class="eyebrow eyebrow-dark">مرحله نهایی</span><h1>اطلاعات تحویل سفارش</h1><p>اطلاعات را با دقت وارد کنید تا سفارش شما ثبت شود.</p></div>
+<div class="checkout-layout"><form method="post" class="form-panel" novalidate>{% csrf_token %}{% if form.non_field_errors %}<div class="form-errors">{{ form.non_field_errors }}</div>{% endif %}{% for field in form %}<div class="form-field"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% if field.help_text %}<small>{{ field.help_text }}</small>{% endif %}{% for error in field.errors %}<span class="field-error">{{ error }}</span>{% endfor %}</div>{% endfor %}<button type="submit" class="primary-button full-button">ثبت سفارش</button></form><aside class="cart-summary"><h2>خلاصه پرداخت</h2>{% for item in cart %}<div class="checkout-line"><span>{{ item.product.name }} × {{ item.quantity }}</span><strong>{{ item.total_price|floatformat:0 }} تومان</strong></div>{% endfor %}<div class="summary-total"><span>جمع کل</span><strong>{{ cart.total_price|floatformat:0 }} <small>تومان</small></strong></div><small>پرداخت اینترنتی در این نسخه فعال نیست؛ سفارش به‌صورت ثبت اولیه ذخیره می‌شود.</small></aside></div>
 {% endblock %}

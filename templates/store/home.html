@@ -1,37 +1,31 @@
 {% extends "base.html" %}
-{% block title %}صفحه اصلی | بازار آموزش{% endblock %}
+{% block title %}بازار آموزش | فروشگاه کتاب و محصولات آموزشی{% endblock %}
 {% block content %}
-<section class="hero">
-  <div class="hero-copy">
-    <span class="eyebrow">دانش، آغاز مسیر پیشرفت</span>
-    <h1>یادگیری را از اینجا شروع کنید</h1>
-    <p>کتاب‌ها و محصولات آموزشی کاربردی برای ساختن مسیر رشد و مهارت‌آموزی شما</p>
-    <a class="hero-link" href="#products">دیدن محصولات <span aria-hidden="true">←</span></a>
-  </div>
-  <div class="hero-art" aria-hidden="true"><span class="book book-one">کتاب</span><span class="book book-two">یادگیری</span><span class="book book-three">مهارت</span></div>
+<section class="hero-section">
+  <div class="hero-content"><span class="eyebrow">مسیر یادگیری از یک انتخاب شروع می‌شود</span><h1>برای قدم بعدی<br><em>آماده‌ای؟</em></h1><p>کتاب‌ها و منابع آموزشی منتخب برای توسعه مهارت، یادگیری عمیق‌تر و ساختن آینده‌ای حرفه‌ای.</p><a class="primary-button" href="#catalog">مشاهده محصولات <span>←</span></a><div class="hero-proof"><span>✦</span> انتخاب منابع کاربردی برای یادگیری هدفمند</div></div>
+  <div class="hero-visual" aria-hidden="true"><div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div><div class="visual-card card-back">LEARN<br><b>GROW</b></div><div class="visual-card card-front"><span>دانش</span><strong>مهارت</strong><small>فرصت‌های تازه</small></div><div class="visual-dot dot-one"></div><div class="visual-dot dot-two"></div></div>
 </section>
-<section class="section-heading" id="products"><div><span class="eyebrow dark">انتخابی برای یادگیری بهتر</span><h2>محصولات آموزشی</h2></div><span class="section-note">محصول موردنظر خود را پیدا کنید</span></section>
-<form method="get" class="filters">
-  <input type="search" name="q" value="{{ query }}" placeholder="نام یا توضیحات محصول را جست‌وجو کنید..." aria-label="جست‌وجوی محصول">
-  <select name="category" aria-label="انتخاب دسته‌بندی">
-    <option value="">همه دسته‌بندی‌ها</option>
-    {% for category in categories %}
-      <option value="{{ category.id }}" {% if selected_category == category.id|stringformat:"s" %}selected{% endif %}>{{ category.name }}</option>
-    {% endfor %}
-  </select>
-  <button type="submit">جست‌وجو</button>
-</form>
-<div class="grid">
-{% for product in products %}
-  <article class="product-card">
-    <span class="tag">{{ product.category.name }}</span>
-    <h3><a href="{{ product.get_absolute_url }}">{{ product.name }}</a></h3>
-    <p>{{ product.description|truncatewords:20 }}</p>
-    <div class="product-meta"><strong>{{ product.price }} تومان</strong><small>موجودی: {{ product.stock }} عدد</small></div>
-    <a class="button" href="{{ product.get_absolute_url }}">مشاهده جزئیات</a>
-  </article>
-{% empty %}
-  <div class="empty-state"><strong>محصولی پیدا نشد</strong><p>عبارت جست‌وجو یا دسته‌بندی انتخابی را تغییر دهید.</p></div>
-{% endfor %}
-</div>
+<section class="benefit-strip"><div><span>◈</span><strong>انتخاب هدفمند</strong><small>منابع کاربردی و تخصصی</small></div><div><span>↗</span><strong>خرید آسان</strong><small>فرایند ساده ثبت سفارش</small></div><div><span>✓</span><strong>پیگیری سفارش</strong><small>مشاهده وضعیت خرید</small></div></section>
+<section class="catalog-section" id="catalog">
+  <div class="section-title"><div><span class="eyebrow eyebrow-dark">کتابخانه‌ای برای رشد</span><h2>محصولات آموزشی</h2><p>منبع مناسب یادگیری بعدی خود را پیدا کنید.</p></div><span class="result-count">{{ page_obj.paginator.count }} محصول</span></div>
+  <form method="get" class="filter-panel">
+    <label class="search-field"><span>⌕</span><input type="search" name="q" value="{{ query }}" placeholder="جست‌وجوی نام، توضیحات یا کد محصول..." aria-label="جست‌وجوی محصولات"></label>
+    <select name="category" aria-label="دسته‌بندی"><option value="">همه دسته‌بندی‌ها</option>{% for category in categories %}<option value="{{ category.slug }}" {% if selected_category == category.slug %}selected{% endif %}>{{ category.name }}</option>{% endfor %}</select>
+    <select name="sort" aria-label="مرتب‌سازی"><option value="newest" {% if selected_sort == "newest" %}selected{% endif %}>جدیدترین</option><option value="price_asc" {% if selected_sort == "price_asc" %}selected{% endif %}>ارزان‌ترین</option><option value="price_desc" {% if selected_sort == "price_desc" %}selected{% endif %}>گران‌ترین</option><option value="name" {% if selected_sort == "name" %}selected{% endif %}>نام محصول</option></select>
+    <button type="submit" class="filter-button">اعمال فیلتر</button>
+  </form>
+  <div class="product-grid">
+    {% for product in products %}
+    <article class="product-card">
+      <a class="product-image" href="{{ product.get_absolute_url }}">
+        {% if product.image %}<img src="{{ product.image.url }}" alt="{{ product.name }}" loading="lazy">{% else %}<div class="image-placeholder"><span>ب</span><small>بازار آموزش</small></div>{% endif %}
+        {% if product.is_featured %}<span class="featured-label">پیشنهاد ویژه</span>{% endif %}
+      </a>
+      <div class="product-info"><span class="product-category">{{ product.category.name }}</span><h3><a href="{{ product.get_absolute_url }}">{{ product.name }}</a></h3><p>{{ product.description|truncatewords:16|default:"برای آشنایی بیشتر، جزئیات این محصول را ببینید." }}</p>
+      <div class="product-card-bottom"><strong>{{ product.price|floatformat:0 }} <small>تومان</small></strong>{% if product.stock > 0 %}<span class="availability">موجود</span>{% else %}<span class="unavailable">ناموجود</span>{% endif %}</div><a class="product-more" href="{{ product.get_absolute_url }}">مشاهده جزئیات <span>←</span></a></div>
+    </article>
+    {% empty %}<div class="empty-state"><span>⌕</span><h3>محصولی پیدا نشد</h3><p>عبارت جست‌وجو یا فیلترها را تغییر دهید.</p><a href="{% url 'store:home' %}">نمایش همه محصولات</a></div>{% endfor %}
+  </div>
+  {% if page_obj.has_other_pages %}<nav class="pagination" aria-label="صفحه‌بندی">{% if page_obj.has_previous %}<a href="?q={{ query|urlencode }}&category={{ selected_category|urlencode }}&sort={{ selected_sort }}&page={{ page_obj.previous_page_number }}">قبلی</a>{% endif %}<span>صفحه {{ page_obj.number }} از {{ page_obj.paginator.num_pages }}</span>{% if page_obj.has_next %}<a href="?q={{ query|urlencode }}&category={{ selected_category|urlencode }}&sort={{ selected_sort }}&page={{ page_obj.next_page_number }}">بعدی</a>{% endif %}</nav>{% endif %}
+</section>
 {% endblock %}

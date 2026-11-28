@@ -1,35 +1,41 @@
 from django.contrib import admin
-from django.contrib.auth.models import Group, User
-from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
-from .models import Category, Product, Order, OrderItem
+from .models import Category, Order, OrderItem, Product
 
-admin.site.site_header = "مدیریت فروشگاه بازار آموزش"
-admin.site.site_title = "پنل مدیریت بازار آموزش"
-admin.site.index_title = "به پنل مدیریت فروشگاه خوش آمدید"
+admin.site.site_header = "مدیریت بازار آموزش"
+admin.site.site_title = "مدیریت بازار آموزش"
+admin.site.index_title = "مدیریت فروشگاه و سفارش‌ها"
+
 
 @admin.register(Category)
 class CategoryAdmin(admin.ModelAdmin):
-    list_display = ("name", "slug")
+    list_display = ("name", "slug", "is_active")
+    list_filter = ("is_active",)
     search_fields = ("name",)
     prepopulated_fields = {"slug": ("name",)}
 
+
 @admin.register(Product)
 class ProductAdmin(admin.ModelAdmin):
-    list_display = ("name", "category", "price", "stock", "is_active")
-    list_filter = ("is_active", "category")
-    search_fields = ("name", "description")
-    list_editable = ("price", "stock", "is_active")
+    list_display = ("name", "sku", "category", "price", "stock", "is_active", "is_featured")
+    list_filter = ("is_active", "is_featured", "category")
+    search_fields = ("name", "sku", "description")
+    list_editable = ("price", "stock", "is_active", "is_featured")
     prepopulated_fields = {"slug": ("name",)}
+    readonly_fields = ("created_at", "updated_at")
+
 
 class OrderItemInline(admin.TabularInline):
     model = OrderItem
     extra = 0
-    readonly_fields = ("product", "quantity", "price")
+    can_delete = False
+    readonly_fields = ("product", "product_name", "quantity", "unit_price")
+
 
 @admin.register(Order)
 class OrderAdmin(admin.ModelAdmin):
-    list_display = ("id", "user", "full_name", "status", "created_at")
+    list_display = ("number", "user", "full_name", "status", "created_at")
     list_filter = ("status", "created_at")
-    search_fields = ("full_name", "phone", "user__username")
+    search_fields = ("number", "full_name", "phone", "user__username")
+    readonly_fields = ("number", "user", "full_name", "phone", "address", "created_at", "updated_at")
     list_editable = ("status",)
     inlines = [OrderItemInline]

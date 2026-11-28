@@ -1,22 +1,6 @@
 {% extends "base.html" %}
 {% block title %}سبد خرید | بازار آموزش{% endblock %}
 {% block content %}
-<div class="page-heading"><span class="eyebrow dark">پیش از ثبت سفارش</span><h1>سبد خرید شما</h1><p>تعداد کالاها را بررسی و در صورت نیاز اصلاح کنید.</p></div>
-{% for item in cart %}
-<div class="cart-row">
-  <div class="cart-product"><strong>{{ item.product.name }}</strong><p>{{ item.unit_price }} تومان برای هر عدد</p></div>
-  <form method="post" action="{% url 'store:cart_update' item.product.id %}" class="quantity-form">
-    {% csrf_token %}<label>تعداد <input type="number" name="quantity" min="1" max="{{ item.product.stock }}" value="{{ item.quantity }}"></label>
-    <button class="button-secondary" type="submit">به‌روزرسانی</button>
-  </form>
-  <form method="post" action="{% url 'store:cart_remove' item.product.id %}">
-    {% csrf_token %}<button class="danger" type="submit">حذف کالا</button>
-  </form>
-  <strong class="line-total">{{ item.total_price }} تومان</strong>
-</div>
-{% empty %}<div class="empty-state"><strong>سبد خرید شما خالی است.</strong><p>برای افزودن کالا، به فروشگاه مراجعه کنید.</p><a class="button" href="{% url 'store:home' %}">رفتن به فروشگاه</a></div>{% endfor %}
-{% if cart|length %}
-<div class="cart-summary"><span>مبلغ کل سبد خرید</span><strong>{{ cart.total_price }} تومان</strong></div>
-<a class="button checkout-button" href="{% url 'store:checkout' %}">ادامه و ثبت سفارش</a>
-{% endif %}
+<div class="page-intro"><span class="eyebrow eyebrow-dark">مرور انتخاب‌ها</span><h1>سبد خرید شما</h1><p>پیش از ادامه، تعداد و موجودی محصولات را بررسی کنید.</p></div>
+{% with rows=cart %}{% if rows %}<div class="cart-layout"><div class="cart-items">{% for item in rows %}<article class="cart-item"><a class="cart-thumb" href="{{ item.product.get_absolute_url }}">{% if item.product.image %}<img src="{{ item.product.image.url }}" alt="{{ item.product.name }}">{% else %}<span>ب</span>{% endif %}</a><div class="cart-item-info"><a href="{{ item.product.get_absolute_url }}"><strong>{{ item.product.name }}</strong></a><small>{{ item.unit_price|floatformat:0 }} تومان برای هر عدد</small>{% if not item.available %}<span class="unavailable">تعداد انتخابی بیشتر از موجودی فعلی است.</span>{% endif %}</div><form method="post" action="{% url 'store:cart_update' item.product.id %}" class="cart-quantity">{% csrf_token %}<label for="qty-{{ item.product.id }}">تعداد</label><input id="qty-{{ item.product.id }}" type="number" name="quantity" min="1" max="{{ item.product.stock }}" value="{{ item.quantity }}"><button type="submit">به‌روزرسانی</button></form><strong class="cart-line-price">{{ item.total_price|floatformat:0 }} تومان</strong><form method="post" action="{% url 'store:cart_remove' item.product.id %}">{% csrf_token %}<button class="remove-button" type="submit" aria-label="حذف {{ item.product.name }}">حذف</button></form></article>{% endfor %}</div><aside class="cart-summary"><h2>خلاصه سفارش</h2><div><span>تعداد اقلام</span><strong>{{ cart|length }}</strong></div><div class="summary-total"><span>مبلغ قابل پرداخت</span><strong>{{ cart.total_price|floatformat:0 }} <small>تومان</small></strong></div><a class="primary-button full-button" href="{% url 'store:checkout' %}">ادامه و ثبت سفارش</a><a class="continue-shopping" href="{% url 'store:home' %}">ادامه خرید</a><small>هزینه ارسال در این نسخه محاسبه نمی‌شود.</small></aside></div>{% else %}<div class="empty-state cart-empty"><span>🛒</span><h2>سبد خرید شما خالی است</h2><p>هنوز محصولی به سبد خرید اضافه نکرده‌اید.</p><a class="primary-button" href="{% url 'store:home' %}">مشاهده محصولات</a></div>{% endif %}{% endwith %}
 {% endblock %}

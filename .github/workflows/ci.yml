@@ -1,0 +1,31 @@
+name: Django CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      SECRET_KEY: ci-only-secret-key
+      DEBUG: "True"
+      ALLOWED_HOSTS: 127.0.0.1,localhost
+    steps:
+      - name: دریافت کد
+        uses: actions/checkout@v4
+      - name: راه‌اندازی Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: "pip"
+      - name: نصب وابستگی‌ها
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: بررسی تنظیمات Django
+        run: python manage.py check
+      - name: بررسی هماهنگی migrationها
+        run: python manage.py makemigrations --check --dry-run
+      - name: اجرای آزمون‌ها
+        run: python manage.py test
